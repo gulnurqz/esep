@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Есеп+ Платформасы</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+  const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+  const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+  (function(){ emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); })();
+</script>
+
+<style>
+  :root {
+    --primary: #4F7CFF; --primary-light: #EEF2FF; --primary-dark: #3563E9;
+    --teal: #0EA5A0; --teal-light: #E6FAF9; --amber: #F59E0B; --amber-light: #FFFBEB;
+    --green: #10B981; --red: #EF4444; --gray-50: #F9FAFB; --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB; --gray-300: #D1D5DB; --gray-400: #9CA3AF;
+    --gray-500: #6B7280; --gray-700: #374151; --gray-900: #111827;
+    --radius: 14px; --radius-sm: 8px; --shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito Sans', sans-serif; background: linear-gradient(135deg, #EEF2FF 0%, #E6FAF9 100%); min-height: 100vh; color: var(--gray-900); }
+  .screen { display: none; min-height: 100vh; padding: 24px 16px; flex-direction: column; align-items: center; justify-content: center; }
+  .screen.active { display: flex; }
+  .screen.top { justify-content: flex-start; padding-top: 20px; }
+  .card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 24px; width: 100%; max-width: 520px; }
+  .logo { font-family: 'Nunito', sans-serif; font-size: 30px; font-weight: 800; color: var(--primary); margin-bottom: 4px; text-align: center; }
+  .logo span { color: var(--teal); }
+  .subtitle { color: var(--gray-500); font-size: 14px; text-align: center; margin-bottom: 32px; }
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .role-btn { border: 2px solid var(--gray-200); border-radius: var(--radius); padding: 28px 16px; background: #fff; cursor: pointer; transition: all .18s; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .role-btn:hover { border-color: var(--primary); background: var(--primary-light); transform: translateY(-2px); }
+  .field-label { font-family:'Nunito',sans-serif; font-weight:700; font-size:14px; color:var(--gray-700); margin-bottom:8px; display:block; }
+  input, textarea { width: 100%; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px 14px; font-family: 'Nunito Sans', sans-serif; background: var(--gray-50); outline: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius-sm); font-family:'Nunito',sans-serif; font-weight: 700; cursor: pointer; border: none; transition: .15s; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-full { width: 100%; }
+  .tabs { display: flex; gap: 6px; background: var(--gray-100); border-radius: var(--radius-sm); padding: 4px; margin-bottom: 20px; }
+  .tab { flex: 1; padding: 8px; border: none; background: transparent; cursor: pointer; font-size: 13px; font-weight: 600; border-radius: 6px; }
+  .tab.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+  .problem-card { border: 1.5px solid var(--gray-200); border-radius: var(--radius); padding: 16px; background: #fff; cursor: pointer; margin-bottom: 12px; display: flex; gap: 14px; transition: .15s; }
+  .problem-card:hover { border-color: var(--primary); transform: translateX(3px); }
+  .num { min-width: 34px; height: 34px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-right: 6px; }
+  .badge-blue { background: var(--primary-light); color: var(--primary); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .submission-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; width: 100%; max-width: 900px; }
+  .sub-card { background: #fff; border-radius: var(--radius); padding: 18px; border-left: 4px solid var(--primary); box-shadow: var(--shadow); }
+</style>
+</head>
+<body>
+
+<div id="screen-welcome" class="screen active">
+  <div class="logo">Есеп<span>+</span></div>
+  <p class="subtitle">2–3 сынып математика</p>
+  <div class="card">
+    <div class="role-grid">
+      <button class="role-btn" onclick="show('screen-name')">🧒<br><span class="label">Оқушы</span></button>
+      <button class="role-btn" onclick="show('screen-teacher-login')">👩‍🏫<br><span class="label">Мұғалім</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-name" class="screen">
+  <div class="card">
+    <label class="field-label">Аты-жөніңіз:</label>
+    <input type="text" id="student-name" placeholder="Атыңызды жазыңыз">
+    <button class="btn btn-primary btn-full" style="margin-top:20px" onclick="startApp()">Бастау</button>
+  </div>
+</div>
+
+<div id="screen-problems" class="screen top">
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="filterProbs('all', this)">Барлығы</button>
+      <button class="tab" onclick="filterProbs('ese', this)">Есе кем</button>
+      <button class="tab" onclick="filterProbs('ayr', this)">Айырымдық</button>
+      <button class="tab" onclick="filterProbs('aralas', this)">Аралас</button>
+    </div>
+    <div id="prob-list"></div>
+  </div>
+</div>
+
+<div id="screen-solve" class="screen top">
+  <div class="card">
+    <div id="prob-display" style="background:var(--primary-light); padding:15px; border-radius:10px; margin-bottom:15px;"></div>
+    <textarea id="solution" placeholder="Шешуін жазыңыз..." style="height:150px"></textarea>
+    <button class="btn btn-teal btn-full" style="margin-top:15px" onclick="submit()">Жіберу</button>
+  </div>
+</div>
+
+<div id="screen-teacher-login" class="screen">
+  <div class="card">
+    <input type="password" id="pass" placeholder="Код (2025)">
+    <button class="btn btn-primary btn-full" style="margin-top:15px" onclick="login()">Кіру</button>
+  </div>
+</div>
+
+<div id="screen-dash" class="screen top">
+    <div style="display:flex; justify-content:space-between; width:100%; max-width:900px; margin-bottom:20px;">
+        <h3>Нәтижелер</h3>
+        <button class="btn btn-primary" onclick="show('screen-welcome')">Шығу</button>
+    </div>
+    <div id="dash-grid" class="submission-grid"></div>
+</div>
+
+<script>
+const problems = [
+  { id: 1, cat: 'ese', color: 'blue', text: 'Сатушыда 18 алма болды. Алмұрт алмадан 2 есе кем. Алма мен алмұрт барлығы неше?' },
+  { id: 2, cat: 'ese', color: 'blue', text: 'Бақшада 15 қызанақ өсті. Қияр қызанақтан 3 есе кем. Барлығы неше өсімдік?' },
+  { id: 3, cat: 'ese', color: 'blue', text: 'Кітапханада 30 қазақша кітап бар. Орысша кітап 5 есе кем. Барлығы неше?' },
+  { id: 4, cat: 'ese', color: 'blue', text: 'Қорапта 20 қызыл доп бар. Көк доп 2 есе кем. Барлығы неше доп?' },
+  { id: 5, cat: 'ayr', color: 'teal', text: 'Асыл 10 бет оқыды, Берік 4 бетке аз оқыды. Екеуі неше бет оқыды?' },
+  { id: 6, cat: 'ayr', color: 'teal', text: 'Дүкенде 25 кг картоп бар. Пияз 8 кг-ға аз. Барлығы неше кг көкөніс?' },
+  { id: 7, cat: 'ayr', color: 'teal', text: 'Сыныпта 20 оқушы бар. Қыз бала ұлдан 6-ға аз. Неше қыз бар?' },
+  { id: 8, cat: 'ayr', color: 'teal', text: 'Нұрлан 35 теңге жинады. Аружан 9 теңге аз жинады. Барлығы неше?' },
+  { id: 9, cat: 'aralas', color: 'amber', text: 'Айнаның 16 бояуы бар. Серіктің бояуы 2 есе кем. Серік 3-еуін берсе, онда нешеуі қалды?' },
+  { id: 10, cat: 'aralas', color: 'amber', text: 'Фермада 21 қой бар. Ешкі 3 есе кем. Тағы 4 ешкі әкелсе, барлығы неше мал?' },
+  { id: 11, cat: 'aralas', color: 'amber', text: 'Әлібек 24 марка жинады. Болат 3 есе кем жинады. Досы 5 марка берсе, Болатта нешеу болды?' }
+];
+
+let currentUser = "";
+let currentProb = null;
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startApp() {
+  currentUser = document.getElementById('student-name').value;
+  if(currentUser) { renderProbs('all'); show('screen-problems'); }
+}
+
+function renderProbs(cat) {
+  const list = document.getElementById('prob-list');
+  list.innerHTML = "";
+  const filtered = cat === 'all' ? problems : problems.filter(p => p.cat === cat);
+  filtered.forEach((p, i) => {
+    list.innerHTML += `<div class="problem-card" onclick="openProb(${p.id})">
+      <div class="num">${i+1}</div>
+      <div>${p.text}</div>
+    </div>`;
+  });
+}
+
+function filterProbs(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProbs(cat);
+}
+
+function openProb(id) {
+  currentProb = problems.find(p => p.id === id);
+  document.getElementById('prob-display').innerText = currentProb.text;
+  show('screen-solve');
+}
+
+function submit() {
+  const sol = document.getElementById('solution').value;
+  const data = JSON.parse(localStorage.getItem('results') || '[]');
+  data.push({ user: currentUser, prob: currentProb.text, sol: sol, date: new Date().toLocaleString() });
+  localStorage.setItem('results', JSON.stringify(data));
+  alert("Жіберілді!");
+  show('screen-problems');
+}
+
+function login() {
+  if(document.getElementById('pass').value === '2025') {
+    renderDash();
+    show('screen-dash');
+  }
+}
+
+function renderDash() {
+  const data = JSON.parse(localStorage.getItem('results') || '[]');
+  const grid = document.getElementById('dash-grid');
+  grid.innerHTML = data.map(r => `
+    <div class="sub-card">
+      <b>${r.user}</b> <small>${r.date}</small><br>
+      <p style="font-size:12px; color:gray">${r.prob}</p>
+      <p>Жауабы: ${r.sol}</p>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
